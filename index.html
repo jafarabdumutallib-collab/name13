@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX FINANCE — Smarter Finance. Greater Possibilities.</title>
+  <meta name="description" content="VORTEX FINANCE interactive fintech platform featuring simulated financial dashboards, Chart.js analytics, financial calculators, simulated payments, security center, support, and admin controls." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --vf-navy: #07111F;
+      --vf-bg: #0B1424;
+      --vf-card: #121F33;
+      --vf-card-alt: #172740;
+      --vf-blue: #3478F6;
+      --vf-cyan: #00D5E8;
+      --vf-purple: #805BFF;
+      --vf-white: #F8FAFC;
+      --vf-muted: #94A3B8;
+      --vf-border: #24344D;
+    }
+
+    html.light-theme {
+      --vf-navy: #E8EEF6;
+      --vf-bg: #F3F6FA;
+      --vf-card: #FFFFFF;
+      --vf-card-alt: #EBF0F7;
+      --vf-blue: #2563EB;
+      --vf-cyan: #0891B2;
+      --vf-purple: #6D28D9;
+      --vf-white: #0F172A;
+      --vf-muted: #475569;
+      --vf-border: #CBD5E1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--vf-bg);
+      color: var(--vf-white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .vf-card {
+      background-color: var(--vf-card);
+      border: 1px solid var(--vf-border);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vf-glass {
+      background: linear-gradient(145deg, rgba(18, 31, 51, 0.88), rgba(11, 20, 36, 0.78));
+      border: 1px solid rgba(52, 120, 246, 0.28);
+      backdrop-filter: blur(14px);
+    }
+
+    html.light-theme .vf-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.88));
+      border: 1px solid var(--vf-border);
+      backdrop-filter: blur(12px);
+    }
+
+    .vf-btn-primary {
+      background: linear-gradient(135deg, var(--vf-blue), var(--vf-purple));
+      color: #FFFFFF;
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vf-btn-primary:hover {
+      opacity: 0.94;
+      box-shadow: 0 10px 25px -8px rgba(52, 120, 246, 0.55);
+    }
+
+    .vf-btn-secondary {
+      background-color: var(--vf-card-alt);
+      color: var(--vf-white);
+      border: 1px solid var(--vf-border);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vf-btn-secondary:hover {
+      border-color: var(--vf-cyan);
+    }
+
+    .vf-input {
+      background-color: var(--vf-navy);
+      color: var(--vf-white);
+      border: 1px solid var(--vf-border);
+      transition: border-color 0.2s ease;
+    }
+
+    html.light-theme .vf-input {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .vf-input:focus {
+      outline: none;
+      border-color: var(--vf-cyan);
+    }
+
+    .vf-demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background-color: rgba(0, 213, 232, 0.14);
+      color: var(--vf-cyan);
+      border: 1px solid rgba(0, 213, 232, 0.32);
+    }
+
+    html.light-theme .vf-demo-badge {
+      background-color: rgba(8, 145, 178, 0.12);
+      color: #0E7490;
+      border-color: rgba(8, 145, 178, 0.3);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .vf-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .vf-float-delayed {
+      animation: floatSlow 6.5s ease-in-out 1.4s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- SIMULATION DISCLOSURE BANNER                                          -->
+  <!-- ===================================================================== -->
+  <div style="background-color: var(--vf-navy); border-bottom: 1px solid var(--vf-border);" class="px-4 py-2 text-center text-[11px] sm:text-xs">
+    <span style="color: var(--vf-cyan);" class="font-semibold uppercase tracking-wider">Demo Simulation Mode:</span>
+    <span style="color: var(--vf-muted);">
+      All balances, transactions, exchange rates, charts, and transfers are simulated locally for demonstration. No real banking or payment execution occurs, and no raw card details are collected or stored.
+    </span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER & NAVIGATION                                            -->
+  <!-- ===================================================================== -->
+  <header style="background-color: rgba(11, 20, 36, 0.88); border-bottom: 1px solid var(--vf-border);" class="sticky top-0 z-40 backdrop-blur-md">
+    <div id="headerBar" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left shrink-0 group">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="vfLogoGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3478F6" />
+              <stop offset="55%" stop-color="#00D5E8" />
+              <stop offset="100%" stop-color="#805BFF" />
+            </linearGradient>
+          </defs>
+          <polygon points="18,2 33,10.5 33,25.5 18,34 3,25.5 3,10.5" fill="#121F33" stroke="url(#vfLogoGrad)" stroke-width="2" />
+          <path d="M11.5 12.5L18 24.5L24.5 12.5" stroke="#00D5E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="18" cy="11" r="2.2" fill="#805BFF" />
+        </svg>
+        <div>
+          <span class="font-display font-extrabold text-sm sm:text-base tracking-[0.14em] block leading-none">
+            VORTEX <span style="color: var(--vf-cyan);">FINANCE</span>
+          </span>
+          <span style="color: var(--vf-muted);" class="text-[10px] tracking-wider hidden sm:block mt-0.5">
+            Smarter Finance. Greater Possibilities.
+          </span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-1 text-xs font-medium">
+        <button data-nav="home" onclick="navigate('home')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Home</button>
+        <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Dashboard</button>
+        <button data-nav="analytics" onclick="navigate('analytics')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Analytics</button>
+        <button data-nav="tools" onclick="navigate('tools')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Tools</button>
+        <button data-nav="payments" onclick="navigate('payments')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Payments</button>
+        <button data-nav="products" onclick="navigate('products')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Products</button>
+        <button data-nav="security" onclick="navigate('security')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Security</button>
+        <button data-nav="support" onclick="navigate('support')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Support</button>
+        <button data-nav="account" onclick="navigate('account')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Account</button>
+        <button data-nav="admin" onclick="navigate('admin')" class="nav-btn px-2.5 py-1.5 rounded-lg transition">Admin</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme" title="Toggle Theme" class="vf-btn-secondary p-2 rounded-lg">
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="navigate('account')" class="hidden sm:inline-flex vf-btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold items-center gap-1.5">
+          <i data-lucide="log-in" class="w-3.5 h-3.5" style="color: var(--vf-cyan);"></i>
+          <span id="navUserBadge">Login</span>
+        </button>
+
+        <button onclick="navigate('dashboard')" class="vf-btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold">
+          Get Started
+        </button>
+
+        <button onclick="toggleMobileMenu(true)" aria-label="Open Mobile Menu" class="xl:hidden vf-btn-secondary p-2 rounded-lg">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE NAVIGATION DRAWER                                              -->
+  <!-- ===================================================================== -->
+  <div id="mobileBackdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-black/60 z-50 hidden"></div>
+  <aside id="mobileDrawer" style="background-color: var(--vf-card); border-left: 1px solid var(--vf-border);" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] z-50 p-5 flex flex-col justify-between translate-x-full transition-transform duration-200">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--vf-border);">
+        <span class="font-display font-bold text-sm tracking-wider">VORTEX FINANCE</span>
+        <button onclick="toggleMobileMenu(false)" class="vf-btn-secondary p-1.5 rounded-lg">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="mt-4 flex flex-col gap-1 text-sm font-medium">
+        <button onclick="navigate('home'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Home</button>
+        <button onclick="navigate('dashboard'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Dashboard</button>
+        <button onclick="navigate('analytics'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Analytics</button>
+        <button onclick="navigate('tools'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Financial Tools</button>
+        <button onclick="navigate('payments'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Payments</button>
+        <button onclick="navigate('products'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Products</button>
+        <button onclick="navigate('security'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Security Center</button>
+        <button onclick="navigate('support'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Support</button>
+        <button onclick="navigate('account'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Account</button>
+        <button onclick="navigate('admin'); toggleMobileMenu(false);" class="text-left px-3 py-2 rounded-lg hover:bg-white/5">Admin Console</button>
+      </div>
+    </div>
+    <div class="pt-4 border-t flex gap-2" style="border-color: var(--vf-border);">
+      <button onclick="toggleTheme()" class="vf-btn-secondary flex-1 py-2 rounded-lg text-xs font-semibold">Switch Theme</button>
+      <button onclick="navigate('dashboard'); toggleMobileMenu(false);" class="vf-btn-primary flex-1 py-2 rounded-lg text-xs font-semibold">Launch App</button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW CONTAINER                                                   -->
+  <!-- ===================================================================== -->
+  <main id="appMain" class="flex-1"></main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer style="background-color: var(--vf-navy); border-top: 1px solid var(--vf-border);" class="mt-20">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b" style="border-color: var(--vf-border);">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-sm tracking-widest">VORTEX <span style="color: var(--vf-cyan);">FINANCE</span></span>
+          </div>
+          <p style="color: var(--vf-cyan);" class="text-xs font-medium">"Smarter Finance. Greater Possibilities."</p>
+          <p style="color: var(--vf-muted);" class="text-xs leading-relaxed">
+            Interactive fintech demonstration workspace with simulated ledger telemetry, calculators, and role-based controls.
+          </p>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <p class="font-semibold uppercase tracking-wider" style="color: var(--vf-muted);">Platform</p>
+          <div class="flex flex-col gap-1.5">
+            <button onclick="navigate('dashboard')" class="text-left hover:underline">Financial Dashboard</button>
+            <button onclick="navigate('analytics')" class="text-left hover:underline">Analytics & Charts</button>
+            <button onclick="navigate('tools')" class="text-left hover:underline">Financial Calculators</button>
+            <button onclick="navigate('payments')" class="text-left hover:underline">Simulated Payments</button>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <p class="font-semibold uppercase tracking-wider" style="color: var(--vf-muted);">Governance & Support</p>
+          <div class="flex flex-col gap-1.5">
+            <button onclick="navigate('products')" class="text-left hover:underline">Financial Products</button>
+            <button onclick="navigate('security')" class="text-left hover:underline">Security Center</button>
+            <button onclick="navigate('support')" class="text-left hover:underline">Help & Support Tickets</button>
+            <button onclick="navigate('admin')" class="text-left hover:underline">Admin Console</button>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <p class="font-semibold uppercase tracking-wider" style="color: var(--vf-muted);">Demo Disclaimer</p>
+          <p style="color: var(--vf-muted);" class="leading-relaxed">
+            Simulated figures only. Not a licensed depository bank or payment processor. Never enter real bank credentials or raw card numbers.
+          </p>
+          <button onclick="resetDemoState()" class="vf-btn-secondary px-3 py-1.5 rounded-lg text-[11px] font-semibold mt-1">
+            Reset Simulated Data
+          </button>
+        </div>
+      </div>
+
+      <div style="color: var(--vf-muted);" class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <span>© <span id="yearSpan">2026</span> VORTEX FINANCE (Interactive Simulation). All rights reserved.</span>
+        <span>Built with HTML5, Tailwind CSS, Chart.js, GSAP & Lucide Icons</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DETAIL MODAL (TRANSACTIONS & PRODUCTS)                                -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" onclick="closeDetailModal()" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="vf-card rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--vf-border);">
+        <h3 id="detailModalTitle" class="font-display font-bold text-base">Details</h3>
+        <button onclick="closeDetailModal()" class="vf-btn-secondary p-1.5 rounded-lg">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detailModalBody" class="space-y-3 text-xs"></div>
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeDetailModal()" class="vf-btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST CONTAINER                                                       -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE, CHARTS & VIEW CONTROLLERS                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. INITIAL DEMO STATE & PERSISTENCE
+    // ---------------------------------------------------------------------
+    const DEMO_RATES_USD = {
+      USD: 1,
+      EUR: 0.92,
+      GBP: 0.79,
+      UZS: 12850,
+      JPY: 153.4
+    };
+
+    const INITIAL_STATE = {
+      view: 'home',
+      theme: 'dark',
+      role: 'standard', // 'standard' | 'admin'
+      balance: 148920.5,
+      monthlyIncome: 46800.0,
+      monthlyExpense: 19450.0,
+
+      user: {
+        loggedIn: false,
+        name: 'Jordan Vance',
+        email: 'jordan.vance@vortex-demo.example',
+        plan: 'Vortex Growth Tier (Demo)',
+        notifications: {
+          transactions: true,
+          security: true,
+          reports: false
+        }
+      },
+
+      security: {
+        twoFactorEnabled: true,
+        lastPasswordChange: 'Simulated 24 days ago',
+        sessions: [
+          { id: 'sess-1', device: 'Desktop Browser · Chrome (Demo)', location: 'Tashkent / Global Edge', status: 'Current Session', active: true },
+          { id: 'sess-2', device: 'Mobile Safari · iOS (Demo)', location: 'Frankfurt Hub', status: 'Active · 2h ago', active: true }
+        ],
+        loginHistory: [
+          { id: 'l-1', event: 'Demo Session Initialized', time: 'Today, 09:15', status: 'Verified (Demo)' },
+          { id: 'l-2', event: '2FA Policy Check Passed', time: 'Yesterday, 18:40', status: 'Protected (Demo)' }
+        ]
+      },
+
+      transactions: [
+        { id: 'TX-9041', date: '2026-12-08', merchant: 'Cloud Infrastructure Cluster (Demo)', category: 'Cloud & Infra', type: 'expense', amount: -3420.0, status: 'Settled (Demo)', note: 'Monthly compute & storage allocation' },
+        { id: 'TX-9040', date: '2026-12-07', merchant: 'Enterprise Client Retainer (Demo)', category: 'Client Revenue', type: 'income', amount: 18500.0, status: 'Settled (Demo)', note: 'Q4 advisory & platform milestone' },
+        { id: 'TX-9039', date: '2026-12-05', merchant: 'Executive Travel & Summit (Demo)', category: 'Travel & Ops', type: 'expense', amount: -1890.5, status: 'Settled (Demo)', note: 'Regional partner briefing' },
+        { id: 'TX-9038', date: '2026-12-03', merchant: 'Analytics & Telemetry Suite (Demo)', category: 'Software', type: 'expense', amount: -940.0, status: 'Settled (Demo)', note: 'Workspace seat licenses' },
+        { id: 'TX-9037', date: '2026-12-01', merchant: 'Treasury Yield Allocation (Demo)', category: 'Yield & Interest', type: 'income', amount: 4200.0, status: 'Settled (Demo)', note: 'Simulated monthly liquidity accrual' },
+        { id: 'TX-9036', date: '2026-11-28', merchant: 'Design & Brand Advisory (Demo)', category: 'Advisory', type: 'expense', amount: -4600.0, status: 'Settled (Demo)', note: 'Design token system audit' }
+      ],
+
+      monthlySeries: [
+        { month: 'Jul', income: 38200, expense: 17100 },
+        { month: 'Aug', income: 41000, expense: 18400 },
+        { month: 'Sep', income: 39600, expense: 16800 },
+        { month: 'Oct', income: 44500, expense: 20200 },
+        { month: 'Nov', income: 43100, expense: 18900 },
+        { month: 'Dec', income: 46800, expense: 19450 }
+      ],
+
+      recipients: [
+        { id: 'rcp-1', name: 'Aether Cloud Systems (Demo)', handle: '@aether-cloud', currency: 'USD', bankRef: 'DEMO-IBAN-8841' },
+        { id: 'rcp-2', name: 'Kestrel Design Partners (Demo)', handle: '@kestrel-studio', currency: 'EUR', bankRef: 'DEMO-IBAN-3920' },
+        { id: 'rcp-3', name: 'Mercer Legal & Compliance (Demo)', handle: '@mercer-legal', currency: 'USD', bankRef: 'DEMO-IBAN-5109' }
+      ],
+
+      invoices: [
+        { id: 'INV-204', recipient: 'Aether Cloud Systems (Demo)', amount: 2850.0, dueDate: '2026-12-15', status: 'Pending (Demo)' },
+        { id: 'INV-203', recipient: 'Kestrel Design Partners (Demo)', amount: 4100.0, dueDate: '2026-12-10', status: 'Paid (Demo)' },
+        { id: 'INV-202', recipient: 'Mercer Legal & Compliance (Demo)', amount: 1650.0, dueDate: '2026-12-20', status: 'Pending (Demo)' }
+      ],
+
+      budgets: [
+        { id: 'b-1', category: 'Cloud & Infra', limit: 5000, spent: 3420 },
+        { id: 'b-2', category: 'Software', limit: 1500, spent: 940 },
+        { id: 'b-3', category: 'Travel & Ops', limit: 3000, spent: 1890.5 },
+        { id: 'b-4', category: 'Advisory', limit: 6000, spent: 4600 }
+      ],
+
+      products: [
+        {
+          id: 'prd-1',
+          category: 'Digital Banking Solutions',
+          name: 'Vortex Core Multi-Currency Vault (Demo)',
+          price: '$0 / mo (Demo)',
+          active: true,
+          summary: 'Unified view of multi-currency simulated accounts with real-time cash flow visibility.',
+          features: ['Multi-currency ledger simulation', 'Automated cash categorization', 'Instant statement CSV export'],
+          benefits: ['Clearer liquidity oversight', 'Reduced manual spreadsheet reconciliation']
+        },
+        {
+          id: 'prd-2',
+          category: 'Business Accounts',
+          name: 'Vortex Operating & Treasury Hub',
+          price: '$49 / mo (Demo)',
+          active: true,
+          summary: 'Structured operating accounts, department budgets, and approval workflows for teams.',
+          features: ['Department budget caps', 'Role-based team access', 'Invoice tracking & matching'],
+          benefits: ['Prevents budget overrun', 'Accelerates monthly close reviews']
+        },
+        {
+          id: 'prd-3',
+          category: 'Payment Solutions',
+          name: 'Vortex Instant Payout & Invoice Rail',
+          price: '$29 / mo (Demo)',
+          active: true,
+          summary: 'Streamlined vendor recipient directory, batch payout simulation, and invoice status tracking.',
+          features: ['Saved recipient directory', 'Invoice-to-payment linking', 'Complete audit trail'],
+          benefits: ['Fewer transfer errors', 'Faster vendor reconciliation']
+        },
+        {
+          id: 'prd-4',
+          category: 'Financial Analytics',
+          name: 'Vortex CashFlow & Burn Intelligence',
+          price: '$79 / mo (Demo)',
+          active: true,
+          summary: 'Interactive charts comparing income, expenses, net cash flow, and category spend.',
+          features: ['Income vs. expense trends', 'Category spend share', 'Exportable reporting views'],
+          benefits: ['Spot margin shifts early', 'Data-backed planning decisions']
+        },
+        {
+          id: 'prd-5',
+          category: 'Budget Management',
+          name: 'Vortex Smart Budget Guardrails',
+          price: '$24 / mo (Demo)',
+          active: true,
+          summary: 'Category-level budget limits with real-time utilization indicators and expense logging.',
+          features: ['Custom category limits', 'Live remaining balance', 'Expense entry log'],
+          benefits: ['Disciplined monthly spend', 'Clear team accountability']
+        },
+        {
+          id: 'prd-6',
+          category: 'Financial Reporting',
+          name: 'Vortex Executive Ledger & Audit Pack',
+          price: '$59 / mo (Demo)',
+          active: true,
+          summary: 'Structured transaction logs, CSV exports, and compliance-ready activity records.',
+          features: ['Filtered CSV export', 'Immutable demo audit log', 'Period comparison summaries'],
+          benefits: ['Audit-ready documentation', 'Time savings during reviews']
+        },
+        {
+          id: 'prd-7',
+          category: 'Business Finance Tools',
+          name: 'Vortex Forecasting & Loan Suite',
+          price: 'Included (Demo)',
+          active: true,
+          summary: 'Interactive amortization, savings goal projection, and currency conversion utilities.',
+          features: ['Loan amortization math', 'Goal timeline planner', 'Multi-currency estimator'],
+          benefits: ['Scenario modeling in seconds', 'Transparent interest & savings math']
+        }
+      ],
+
+      tickets: [
+        { id: 'TKT-301', subject: 'CSV Statement Date Format Question (Demo)', category: 'Reporting', priority: 'Normal', status: 'Resolved (Demo)', created: '2026-12-04' }
+      ],
+
+      adminUsers: [
+        { id: 'USR-1', name: 'Jordan Vance', email: 'jordan.vance@vortex-demo.example', role: 'Standard User', status: 'Active (Demo)' },
+        { id: 'USR-2', name: 'Elena Novak', email: 'elena.novak@vortex-demo.example', role: 'Finance Analyst', status: 'Active (Demo)' },
+        { id: 'USR-3', name: 'Devon Brooks', email: 'devon.brooks@vortex-demo.example', role: 'Auditor', status: 'Active (Demo)' }
+      ],
+
+      auditLogs: [
+        { id: 'AUD-1', actor: 'System (Demo)', action: 'Initialized VORTEX FINANCE simulation state', time: 'Today, 09:00' },
+        { id: 'AUD-2', actor: 'Jordan Vance', action: 'Viewed Financial Dashboard & Analytics', time: 'Today, 09:16' }
+      ]
+    };
+
+    let state = loadState();
+    let activeCharts = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('vortex_finance_state_v1');
+        if (!raw) return structuredClone(INITIAL_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(INITIAL_STATE),
+          ...parsed,
+          user: {
+            ...INITIAL_STATE.user,
+            ...(parsed.user || {}),
+            notifications: { ...INITIAL_STATE.user.notifications, ...(parsed.user?.notifications || {}) }
+          },
+          security: { ...INITIAL_STATE.security, ...(parsed.security || {}) }
+        };
+      } catch {
+        return structuredClone(INITIAL_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('vortex_finance_state_v1', JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage write skipped:', e);
+      }
+    }
+
+    function resetDemoState() {
+      localStorage.removeItem('vortex_finance_state_v1');
+      state = structuredClone(INITIAL_STATE);
+      applyTheme();
+      updateUserBadge();
+      render();
+      showToast('Simulation Reset', 'All demo accounts, transactions, and tools restored.');
+    }
+
+    function addAuditLog(actor, action) {
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.auditLogs.unshift({
+        id: 'AUD-' + Math.floor(100 + Math.random() * 900),
+        actor,
+        action,
+        time: `Today, ${now}`
+      });
+      state.auditLogs = state.auditLogs.slice(0, 25);
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. THEME, TOASTS, MODALS & FORMATTING
+    // ---------------------------------------------------------------------
+    function applyTheme() {
+      const root = document.documentElement;
+      const header = document.querySelector('header');
+      const icon = document.getElementById('themeIcon');
+      if (state.theme === 'light') {
+        root.classList.add('light-theme');
+        root.classList.remove('dark');
+        if (header) header.style.backgroundColor = 'rgba(243, 246, 250, 0.9)';
+        if (icon) icon.setAttribute('data-lucide', 'moon');
+      } else {
+        root.classList.remove('light-theme');
+        root.classList.add('dark');
+        if (header) header.style.backgroundColor = 'rgba(11, 20, 36, 0.88)';
+        if (icon) icon.setAttribute('data-lucide', 'sun');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      render();
+      showToast('Theme Updated', `Switched to ${state.theme === 'dark' ? 'Dark Navy' : 'Light'} mode.`);
+    }
+
+    function showToast(title, subtitle = '') {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto vf-card rounded-xl px-4 py-3 shadow-xl flex items-start gap-2.5';
+      el.style.borderColor = 'var(--vf-cyan)';
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background-color: var(--vf-cyan);"></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-bold">${escapeHtml(title)}</p>
+          ${subtitle ? `<p style="color: var(--vf-muted);" class="text-[11px] mt-0.5">${escapeHtml(subtitle)}</p>` : ''}
+        </div>
+      `;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtCurrency(num, currency = 'USD') {
+      const absVal = Math.abs(Number(num) || 0);
+      const sign = Number(num) < 0 ? '-' : '';
+      if (currency === 'UZS') {
+        return `${sign}${absVal.toLocaleString('en-US', { maximumFractionDigits: 0 })} UZS`;
+      }
+      const symbol = currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+      return `${sign}${symbol}${absVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function openDetailModal(title, htmlContent) {
+      document.getElementById('detailModalTitle').textContent = title;
+      document.getElementById('detailModalBody').innerHTML = htmlContent;
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMobileMenu(open) {
+      const drawer = document.getElementById('mobileDrawer');
+      const backdrop = document.getElementById('mobileBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function updateUserBadge() {
+      const el = document.getElementById('navUserBadge');
+      if (el) {
+        el.textContent = state.user.loggedIn ? state.user.name.split(' ')[0] : 'Login';
+      }
+    }
+
+    function navigate(viewName) {
+      state.view = viewName;
+      saveState();
+      updateNavHighlight();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      runMotion();
+    }
+
+    function updateNavHighlight() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === state.view;
+        btn.style.backgroundColor = active ? 'rgba(52, 120, 246, 0.18)' : 'transparent';
+        btn.style.color = active ? 'var(--vf-cyan)' : 'var(--vf-muted)';
+      });
+    }
+
+    function destroyCharts() {
+      activeCharts.forEach(ch => ch.destroy());
+      activeCharts = [];
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. VIEW RENDERER
+    // ---------------------------------------------------------------------
+    function render() {
+      destroyCharts();
+      const main = document.getElementById('appMain');
+
+      switch (state.view) {
+        case 'home':
+          main.innerHTML = renderHomeView();
+          animateCounters();
+          break;
+        case 'dashboard':
+          main.innerHTML = renderDashboardView();
+          mountDashboardCharts();
+          break;
+        case 'analytics':
+          main.innerHTML = renderAnalyticsView();
+          mountAnalyticsCharts();
+          break;
+        case 'tools':
+          main.innerHTML = renderToolsView();
+          recalcAllTools();
+          break;
+        case 'payments':
+          main.innerHTML = renderPaymentsView();
+          break;
+        case 'products':
+          main.innerHTML = renderProductsView();
+          break;
+        case 'security':
+          main.innerHTML = renderSecurityView();
+          break;
+        case 'support':
+          main.innerHTML = renderSupportView();
+          break;
+        case 'account':
+          main.innerHTML = renderAccountView();
+          break;
+        case 'admin':
+          main.innerHTML = renderAdminView();
+          if (state.role === 'admin') mountAdminChart();
+          break;
+        default:
+          main.innerHTML = renderHomeView();
+      }
+
+      lucide.createIcons();
+    }
+
+    function viewHeader(title, subtitle, showDemoBadge = true) {
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">${escapeHtml(title)}</h1>
+              ${showDemoBadge ? `<span class="vf-demo-badge"><i data-lucide="flask-conical" class="w-3 h-3"></i> Simulated Demo Data</span>` : ''}
+            </div>
+            <p style="color: var(--vf-muted);" class="text-xs sm:text-sm mt-1">${escapeHtml(subtitle)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 1. HOMEPAGE ---
+    function renderHomeView() {
+      const netCash = state.monthlyIncome - state.monthlyExpense;
+      return `
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden py-14 sm:py-20 lg:py-24" style="background: radial-gradient(circle at 15% 15%, rgba(52, 120, 246, 0.2), transparent 45%), radial-gradient(circle at 85% 25%, rgba(128, 91, 255, 0.18), transparent 45%);">
+          <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6 gs-hero">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="vf-demo-badge"><i data-lucide="sparkles" class="w-3 h-3"></i> VORTEX FINANCE · DEMO PLATFORM</span>
+                <span style="color: var(--vf-muted);" class="text-xs font-medium">Smarter Finance. Greater Possibilities.</span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06]">
+                THE FUTURE OF <span style="background: linear-gradient(90deg, #3478F6, #00D5E8, #805BFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">FINANCE</span> IS HERE.
+              </h1>
+
+              <p style="color: var(--vf-muted);" class="text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+                Manage your financial world with smarter digital tools, powerful analytics, and modern financial experiences.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="navigate('dashboard')" class="vf-btn-primary px-6 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <span>Explore Platform</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="navigate('account')" class="vf-btn-secondary px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold">
+                  Get Started
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Financial Cards & Live Preview Card -->
+            <div class="lg:col-span-6 relative gs-hero">
+              <div class="vf-glass rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span style="color: var(--vf-muted);" class="text-[11px] uppercase tracking-wider font-semibold">Simulated Vault Balance</span>
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold mt-0.5 counter-num" data-target="${state.balance}" data-prefix="$">
+                      ${fmtCurrency(state.balance)}
+                    </p>
+                  </div>
+                  <span class="vf-demo-badge">Simulated</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="vf-card rounded-xl p-3">
+                    <span style="color: var(--vf-muted);" class="text-[11px] block">Monthly Inflow</span>
+                    <span style="color: var(--vf-cyan);" class="font-display font-bold text-sm sm:text-base counter-num" data-target="${state.monthlyIncome}" data-prefix="$">
+                      ${fmtCurrency(state.monthlyIncome)}
+                    </span>
+                  </div>
+                  <div class="vf-card rounded-xl p-3">
+                    <span style="color: var(--vf-muted);" class="text-[11px] block">Monthly Spend</span>
+                    <span style="color: var(--vf-purple);" class="font-display font-bold text-sm sm:text-base counter-num" data-target="${state.monthlyExpense}" data-prefix="$">
+                      ${fmtCurrency(state.monthlyExpense)}
+                    </span>
+                  </div>
+                  <div class="vf-card rounded-xl p-3">
+                    <span style="color: var(--vf-muted);" class="text-[11px] block">Net Cash Flow</span>
+                    <span style="color: #34D399;" class="font-display font-bold text-sm sm:text-base counter-num" data-target="${netCash}" data-prefix="+$">
+                      +${fmtCurrency(netCash)}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t text-xs" style="border-color: var(--vf-border);">
+                  <span style="color: var(--vf-muted);">Interactive Preview · No Real Funds</span>
+                  <button onclick="navigate('analytics')" style="color: var(--vf-cyan);" class="font-semibold hover:underline">
+                    Open Analytics →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Floating Card 1 -->
+              <div class="hidden sm:flex vf-card vf-float rounded-xl px-4 py-3 items-center gap-3 shadow-xl mt-4 lg:mt-0 lg:absolute lg:-bottom-5 lg:-left-4">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: rgba(52, 120, 246, 0.18); color: var(--vf-blue);">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold">2FA & Session Controls</p>
+                  <p style="color: var(--vf-muted);" class="text-[11px]">Security Center Demo</p>
+                </div>
+              </div>
+
+              <!-- Floating Card 2 -->
+              <div class="hidden sm:flex vf-card vf-float-delayed rounded-xl px-4 py-3 items-center gap-3 shadow-xl mt-3 lg:mt-0 lg:absolute lg:-top-5 lg:-right-3">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: rgba(0, 213, 232, 0.18); color: var(--vf-cyan);">
+                  <i data-lucide="calculator" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold">FX, Loan & Budget Tools</p>
+                  <p style="color: var(--vf-muted);" class="text-[11px]">Live Formula Calculators</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CORE SOLUTIONS & FEATURES -->
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 gs-reveal">
+            <div>
+              <span style="color: var(--vf-cyan);" class="text-xs font-bold uppercase tracking-wider">Platform Architecture</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Integrated Financial Modules</h2>
+            </div>
+            <button onclick="navigate('products')" class="vf-btn-secondary px-4 py-2 rounded-xl text-xs font-semibold self-start sm:self-auto">
+              Browse All 7 Product Lines
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 gs-reveal">
+            ${[
+              { title: 'Financial Dashboard', desc: 'Track simulated balances, search & filter transactions, and export CSV statements.', icon: 'layout-dashboard', target: 'dashboard', accent: '#3478F6' },
+              { title: 'Analytics Suite', desc: 'Visualize income vs. expenses, cash flow trajectories, and spending categories.', icon: 'bar-chart-3', target: 'analytics', accent: '#00D5E8' },
+              { title: 'Financial Calculators', desc: 'Run currency conversions, loan amortization, savings goals, and category budgets.', icon: 'calculator', target: 'tools', accent: '#805BFF' },
+              { title: 'Simulated Payments', desc: 'Test recipient transfers, invoice status tracking, and transaction detail inspection.', icon: 'send', target: 'payments', accent: '#34D399' }
+            ].map(card => `
+              <div onclick="navigate('${card.target}')" class="vf-card rounded-2xl p-5 cursor-pointer hover:-translate-y-0.5 flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: ${card.accent}20; color: ${card.accent};">
+                    <i data-lucide="${card.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-base">${card.title}</h3>
+                  <p style="color: var(--vf-muted);" class="text-xs leading-relaxed">${card.desc}</p>
+                </div>
+                <span class="text-xs font-semibold flex items-center gap-1" style="color: ${card.accent};">
+                  Open Module <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- COMPLIANCE & SAFETY DISCLOSURE -->
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 gs-reveal">
+          <div class="vf-glass rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-1.5 max-w-3xl">
+              <div class="flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4" style="color: var(--vf-cyan);"></i>
+                <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--vf-cyan);">Simulation & Data Protection Notice</span>
+              </div>
+              <h3 class="font-display font-bold text-lg">Educational & Interactive Fintech Demonstration</h3>
+              <p style="color: var(--vf-muted);" class="text-xs sm:text-sm leading-relaxed">
+                This web application operates strictly in browser simulation mode using sample figures and local storage. No real bank accounts are linked, no real funds or payments are transmitted, and card numbers are never requested or stored.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button onclick="navigate('security')" class="vf-btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold">Security Center</button>
+              <button onclick="navigate('admin')" class="vf-btn-primary px-4 py-2.5 rounded-xl text-xs font-semibold">Admin Console</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- 2. FINANCIAL DASHBOARD ---
+    function renderDashboardView() {
+      const netFlow = state.monthlyIncome - state.monthlyExpense;
+      const categories = ['All', ...new Set(state.transactions.map(t => t.category))];
+
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          ${viewHeader(
+            'Financial Dashboard',
+            'Overview of simulated balances, cash flow, quick actions, and searchable transaction ledger.'
+          )}
+
+          <!-- Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="vf-card rounded-2xl p-5 space-y-1">
+              <span style="color: var(--vf-muted);" class="text-xs font-medium">Available Balance (Demo)</span>
+              <p class="font-display text-2xl font-extrabold">${fmtCurrency(state.balance)}</p>
+              <span style="color: var(--vf-cyan);" class="text-[11px] font-semibold">Simulated Vault Account</span>
+            </div>
+            <div class="vf-card rounded-2xl p-5 space-y-1">
+              <span style="color: var(--vf-muted);" class="text-xs font-medium">Monthly Income (Demo)</span>
+              <p style="color: #34D399;" class="font-display text-2xl font-extrabold">+${fmtCurrency(state.monthlyIncome)}</p>
+              <span style="color: var(--vf-muted);" class="text-[11px]">Current billing cycle</span>
+            </div>
+            <div class="vf-card rounded-2xl p-5 space-y-1">
+              <span style="color: var(--vf-muted);" class="text-xs font-medium">Monthly Expense (Demo)</span>
+              <p style="color: var(--vf-purple);" class="font-display text-2xl font-extrabold">-${fmtCurrency(state.monthlyExpense)}</p>
+              <span style="color: var(--vf-muted);" class="text-[11px]">Across tracked categories</span>
+            </div>
+            <div class="vf-card rounded-2xl p-5 space-y-1">
+              <span style="color: var(--vf-muted);" class="text-xs font-medium">Net Cash Flow (Demo)</span>
+              <p style="color: var(--vf-cyan);" class="font-display text-2xl font-extrabold">${netFlow >= 0 ? '+' : ''}${fmtCurrency(netFlow)}</p>
+              <span style="color: var(--vf-muted);" class="text-[11px]">Income minus expenses</span>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="vf-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--vf-muted);">Quick Actions</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigate('payments')" class="vf-btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i> Simulated Transfer
+              </button>
+              <button onclick="navigate('tools')" class="vf-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Budget & FX Tools
+              </button>
+              <button onclick="exportTransactionsCSV()" class="vf-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Statement CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 vf-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-sm sm:text-base">Cash Flow & Income vs. Expense (Demo)</h2>
+                <span class="vf-demo-badge">Chart.js</span>
+              </div>
+              <div class="relative h-64">
+                <canvas id="dashCashflowChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 vf-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-sm sm:text-base">Spending Categories (Demo)</h2>
+                <span style="color: var(--vf-muted);" class="text-xs">Current Month</span>
+              </div>
+              <div class="relative h-64">
+                <canvas id="dashCategoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transactions Table with Search, Category & Date Filters -->
+          <div class="vf-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <h2 class="font-display font-bold text-base">Transaction History (${state.transactions.length})</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="txSearch" oninput="filterTransactionsTable()" type="text" placeholder="Search merchant or ID..." class="vf-input px-3 py-2 rounded-xl text-xs" />
+                <select id="txCategory" onchange="filterTransactionsTable()" class="vf-input px-3 py-2 rounded-xl text-xs">
+                  ${categories.map(c => `<option value="${escapeHtml(c)}">${c === 'All' ? 'All Categories' : escapeHtml(c)}</option>`).join('')}
+                </select>
+                <input id="txDateFrom" onchange="filterTransactionsTable()" type="date" aria-label="Filter from date" class="vf-input px-3 py-2 rounded-xl text-xs" />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr style="color: var(--vf-muted); border-bottom: 1px solid var(--vf-border);">
+                    <th class="py-2.5 pr-3 font-semibold">ID</th>
+                    <th class="py-2.5 px-3 font-semibold">Date</th>
+                    <th class="py-2.5 px-3 font-semibold">Description</th>
+                    <th class="py-2.5 px-3 font-semibold">Category</th>
+                    <th class="py-2.5 px-3 font-semibold">Status</th>
+                    <th class="py-2.5 pl-3 font-semibold text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody" class="divide-y" style="border-color: var(--vf-border);">
+                  ${renderTransactionRows(state.transactions)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTransactionRows(list) {
+      if (!list.length) {
+        return `<tr><td colspan="6" style="color: var(--vf-muted);" class="py-8 text-center">No transactions match the current filters.</td></tr>`;
+      }
+      return list.map(tx => {
+        const isPos = tx.amount >= 0;
+        return `
+          <tr onclick="inspectTransaction('${tx.id}')" class="hover:bg-white/5 cursor-pointer transition">
+            <td class="py-3 pr-3 font-mono font-semibold">${escapeHtml(tx.id)}</td>
+            <td class="py-3 px-3 whitespace-nowrap" style="color: var(--vf-muted);">${escapeHtml(tx.date)}</td>
+            <td class="py-3 px-3 font-medium">${escapeHtml(tx.merchant)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">${escapeHtml(tx.category)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color: rgba(0, 213, 232, 0.14); color: var(--vf-cyan);">
+                ${escapeHtml(tx.status)}
+              </span>
+            </td>
+            <td class="py-3 pl-3 text-right font-bold whitespace-nowrap" style="color: ${isPos ? '#34D399' : '#F87171'};">
+              ${isPos ? '+' : ''}${fmtCurrency(tx.amount)}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterTransactionsTable() {
+      const q = (document.getElementById('txSearch')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('txCategory')?.value || 'All';
+      const dateFrom = document.getElementById('txDateFrom')?.value || '';
+
+      const filtered = state.transactions.filter(tx => {
+        const matchText = !q || tx.merchant.toLowerCase().includes(q) || tx.id.toLowerCase().includes(q);
+        const matchCat = cat === 'All' || tx.category === cat;
+        const matchDate = !dateFrom || tx.date >= dateFrom;
+        return matchText && matchCat && matchDate;
+      });
+
+      const tbody = document.getElementById('txTableBody');
+      if (tbody) tbody.innerHTML = renderTransactionRows(filtered);
+    }
+
+    function inspectTransaction(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      openDetailModal(`Transaction ${tx.id}`, `
+        <div class="space-y-2">
+          <div class="flex justify-between py-1.5 border-b" style="border-color: var(--vf-border);"><span style="color: var(--vf-muted);">Description</span><span class="font-semibold">${escapeHtml(tx.merchant)}</span></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color: var(--vf-border);"><span style="color: var(--vf-muted);">Amount</span><span class="font-bold">${tx.amount >= 0 ? '+' : ''}${fmtCurrency(tx.amount)}</span></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color: var(--vf-border);"><span style="color: var(--vf-muted);">Category</span><span>${escapeHtml(tx.category)}</span></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color: var(--vf-border);"><span style="color: var(--vf-muted);">Date</span><span>${escapeHtml(tx.date)}</span></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color: var(--vf-border);"><span style="color: var(--vf-muted);">Status</span><span>${escapeHtml(tx.status)}</span></div>
+          <div class="pt-1"><span style="color: var(--vf-muted);" class="block mb-1">Note</span><p>${escapeHtml(tx.note || 'No additional note.')}</p></div>
+        </div>
+      `);
+    }
+
+    function exportTransactionsCSV() {
+      const rows = [
+        ['ID', 'Date', 'Description', 'Category', 'Amount_USD', 'Status'],
+        ...state.transactions.map(t => [t.id, t.date, `"${t.merchant.replace(/"/g, '""')}"`, `"${t.category}"`, t.amount, `"${t.status}"`])
+      ];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vortex-finance-demo-statement.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV Exported', 'Downloaded vortex-finance-demo-statement.csv');
+    }
+
+    function mountDashboardCharts() {
+      const ctx1 = document.getElementById('dashCashflowChart');
+      const ctx2 = document.getElementById('dashCategoryChart');
+      const textColor = state.theme === 'dark' ? '#94A3B8' : '#475569';
+      const gridColor = state.theme === 'dark' ? 'rgba(148, 163, 184, 0.14)' : 'rgba(71, 85, 105, 0.14)';
+
+      if (ctx1 && typeof Chart !== 'undefined') {
+        activeCharts.push(new Chart(ctx1, {
+          type: 'line',
+          data: {
+            labels: state.monthlySeries.map(m => m.month),
+            datasets: [
+              {
+                label: 'Income (Demo)',
+                data: state.monthlySeries.map(m => m.income),
+                borderColor: '#00D5E8',
+                backgroundColor: 'rgba(0, 213, 232, 0.14)',
+                tension: 0.35,
+                fill: true
+              },
+              {
+                label: 'Expense (Demo)',
+                data: state.monthlySeries.map(m => m.expense),
+                borderColor: '#805BFF',
+                backgroundColor: 'rgba(128, 91, 255, 0.12)',
+                tension: 0.35,
+                fill: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor, boxWidth: 12 } } },
+            scales: {
+              x: { ticks: { color: textColor }, grid: { color: gridColor } },
+              y: { ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        }));
+      }
+
+      if (ctx2 && typeof Chart !== 'undefined') {
+        activeCharts.push(new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: state.budgets.map(b => b.category),
+            datasets: [{
+              data: state.budgets.map(b => b.spent),
+              backgroundColor: ['#3478F6', '#00D5E8', '#805BFF', '#34D399'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12 } } }
+          }
+        }));
+      }
+    }
+
+    // --- 3. ANALYTICS VIEW ---
+    let analyticsPeriod = '6M';
+
+    function renderAnalyticsView() {
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            ${viewHeader('Financial Analytics', 'Simulated income vs. expense comparisons, net cash flow trends, and category distribution.')}
+            <div class="flex gap-1.5 self-start sm:self-center">
+              ${['3M', '6M'].map(p => `
+                <button onclick="analyticsPeriod='${p}'; render();" class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${analyticsPeriod===p?'vf-btn-primary':'vf-btn-secondary'}">${p}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="vf-card rounded-2xl p-5 space-y-3">
+              <h2 class="font-display font-bold text-base">Monthly Income vs. Expense (Demo)</h2>
+              <div class="relative h-72">
+                <canvas id="anIncomeExpenseChart"></canvas>
+              </div>
+            </div>
+
+            <div class="vf-card rounded-2xl p-5 space-y-3">
+              <h2 class="font-display font-bold text-base">Monthly Net Cash Flow Trend (Demo)</h2>
+              <div class="relative h-72">
+                <canvas id="anCashFlowChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="vf-card rounded-2xl p-5 space-y-3">
+            <h2 class="font-display font-bold text-base">Budget Utilization by Category (Demo)</h2>
+            <div class="relative h-64">
+              <canvas id="anCategoryBarChart"></canvas>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function mountAnalyticsCharts() {
+      if (typeof Chart === 'undefined') return;
+      const series = analyticsPeriod === '3M' ? state.monthlySeries.slice(-3) : state.monthlySeries;
+      const textColor = state.theme === 'dark' ? '#94A3B8' : '#475569';
+      const gridColor = state.theme === 'dark' ? 'rgba(148, 163, 184, 0.14)' : 'rgba(71, 85, 105, 0.14)';
+
+      const c1 = document.getElementById('anIncomeExpenseChart');
+      if (c1) {
+        activeCharts.push(new Chart(c1, {
+          type: 'bar',
+          data: {
+            labels: series.map(s => s.month),
+            datasets: [
+              { label: 'Income (Demo)', data: series.map(s => s.income), backgroundColor: '#3478F6', borderRadius: 6 },
+              { label: 'Expense (Demo)', data: series.map(s => s.expense), backgroundColor: '#805BFF', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor } } },
+            scales: {
+              x: { ticks: { color: textColor }, grid: { color: gridColor } },
+              y: { ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        }));
+      }
+
+      const c2 = document.getElementById('anCashFlowChart');
+      if (c2) {
+        activeCharts.push(new Chart(c2, {
+          type: 'line',
+          data: {
+            labels: series.map(s => s.month),
+            datasets: [{
+              label: 'Net Cash Flow (Demo)',
+              data: series.map(s => s.income - s.expense),
+              borderColor: '#00D5E8',
+              backgroundColor: 'rgba(0, 213, 232, 0.16)',
+              fill: true,
+              tension: 0.35
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor } } },
+            scales: {
+              x: { ticks: { color: textColor }, grid: { color: gridColor } },
+              y: { ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        }));
+      }
+
+      const c3 = document.getElementById('anCategoryBarChart');
+      if (c3) {
+        activeCharts.push(new Chart(c3, {
+          type: 'bar',
+          data: {
+            labels: state.budgets.map(b => b.category),
+            datasets: [
+              { label: 'Budget Limit (Demo)', data: state.budgets.map(b => b.limit), backgroundColor: 'rgba(52, 120, 246, 0.35)', borderRadius: 6 },
+              { label: 'Spent (Demo)', data: state.budgets.map(b => b.spent), backgroundColor: '#00D5E8', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor } } },
+            scales: {
+              x: { ticks: { color: textColor }, grid: { color: gridColor } },
+              y: { ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        }));
+      }
+    }
+
+    // --- 4. FINANCIAL TOOLS ---
+    function renderToolsView() {
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          ${viewHeader(
+            'Financial Tools & Calculators',
+            'Interactive currency conversion, loan amortization, savings goal projections, and budget/expense tracking.'
+          )}
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Currency Converter -->
+            <div class="vf-card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-base">Currency Converter</h2>
+                <span class="vf-demo-badge">Static Demo Rates</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">Amount</label>
+                  <input id="fxAmount" oninput="calcFX()" type="number" step="any" value="1000" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">From</label>
+                  <select id="fxFrom" onchange="calcFX()" class="vf-input w-full px-3 py-2 rounded-xl text-xs">
+                    ${Object.keys(DEMO_RATES_USD).map(c => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">To</label>
+                  <select id="fxTo" onchange="calcFX()" class="vf-input w-full px-3 py-2 rounded-xl text-xs">
+                    ${Object.keys(DEMO_RATES_USD).map(c => `<option value="${c}" ${c==='EUR'?'selected':''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl" style="background-color: var(--vf-navy); border: 1px solid var(--vf-border);">
+                <p id="fxResult" class="font-display text-xl font-extrabold" style="color: var(--vf-cyan);">920.00 EUR</p>
+                <p style="color: var(--vf-muted);" class="text-[11px] mt-1">
+                  Assumption: Uses static illustrative demo rates relative to USD without live market feed or spread fees.
+                </p>
+              </div>
+            </div>
+
+            <!-- Loan / Amortization Calculator -->
+            <div class="vf-card rounded-2xl p-6 space-y-4">
+              <h2 class="font-display font-bold text-base">Loan Amortization Calculator</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">Principal ($)</label>
+                  <input id="loanPrincipal" oninput="calcLoan()" type="number" value="50000" min="100" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">Annual Rate (%)</label>
+                  <input id="loanRate" oninput="calcLoan()" type="number" step="0.1" value="6.5" min="0" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">Term (Months)</label>
+                  <input id="loanMonths" oninput="calcLoan()" type="number" value="36" min="1" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+              </div>
+              <div class="p-4 rounded-xl space-y-1" style="background-color: var(--vf-navy); border: 1px solid var(--vf-border);">
+                <p id="loanMonthly" class="font-display text-xl font-extrabold" style="color: var(--vf-blue);">$1,532.45 / mo</p>
+                <p id="loanSummary" style="color: var(--vf-muted);" class="text-[11px]">Total Interest: $5,168.20 · Fixed monthly compounding assumption.</p>
+              </div>
+            </div>
+
+            <!-- Savings & Goal Tracker -->
+            <div class="vf-card rounded-2xl p-6 space-y-4">
+              <h2 class="font-display font-bold text-base">Savings & Financial Goal Tracker</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">Target Goal ($)</label>
+                  <input id="goalTarget" oninput="calcGoal()" type="number" value="40000" min="100" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">Current Saved ($)</label>
+                  <input id="goalCurrent" oninput="calcGoal()" type="number" value="14500" min="0" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-[11px] block mb-1">Monthly Add ($)</label>
+                  <input id="goalMonthly" oninput="calcGoal()" type="number" value="1500" min="1" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs">
+                  <span id="goalPercent" class="font-bold" style="color: var(--vf-cyan);">36.3% funded</span>
+                  <span id="goalEta" style="color: var(--vf-muted);">Est. 17 months</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--vf-navy);">
+                  <div id="goalBar" class="h-full rounded-full transition-all duration-300" style="width: 36%; background: linear-gradient(90deg, #3478F6, #00D5E8);"></div>
+                </div>
+                <p style="color: var(--vf-muted);" class="text-[11px]">Assumption: Linear monthly contribution without compounding yield.</p>
+              </div>
+            </div>
+
+            <!-- Budget Planner & Expense Tracker -->
+            <div class="vf-card rounded-2xl p-6 space-y-4">
+              <h2 class="font-display font-bold text-base">Budget Planner & Expense Tracker</h2>
+              <form onsubmit="addExpenseToBudget(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <select id="expCategory" class="vf-input px-3 py-2 rounded-xl text-xs">
+                  ${state.budgets.map(b => `<option value="${escapeHtml(b.category)}">${escapeHtml(b.category)}</option>`).join('')}
+                </select>
+                <input id="expAmount" type="number" step="0.01" min="1" required placeholder="Expense ($)" class="vf-input px-3 py-2 rounded-xl text-xs" />
+                <button type="submit" class="vf-btn-primary px-3 py-2 rounded-xl text-xs font-semibold">Log Expense</button>
+              </form>
+              <div class="space-y-3 pt-1">
+                ${state.budgets.map(b => {
+                  const pct = Math.min(100, Math.round((b.spent / Math.max(1, b.limit)) * 100));
+                  const rem = b.limit - b.spent;
+                  return `
+                    <div class="space-y-1">
+                      <div class="flex justify-between text-xs">
+                        <span class="font-semibold">${escapeHtml(b.category)}</span>
+                        <span style="color: var(--vf-muted);">${fmtCurrency(b.spent)} / ${fmtCurrency(b.limit)} (${fmtCurrency(rem)} left)</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--vf-navy);">
+                        <div class="h-full rounded-full" style="width: ${pct}%; background-color: ${pct > 90 ? '#F87171' : '#00D5E8'};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function recalcAllTools() {
+      calcFX();
+      calcLoan();
+      calcGoal();
+    }
+
+    function calcFX() {
+      const amt = parseFloat(document.getElementById('fxAmount')?.value) || 0;
+      const from = document.getElementById('fxFrom')?.value || 'USD';
+      const to = document.getElementById('fxTo')?.value || 'EUR';
+      const usdVal = amt / (DEMO_RATES_USD[from] || 1);
+      const out = usdVal * (DEMO_RATES_USD[to] || 1);
+      const el = document.getElementById('fxResult');
+      if (el) {
+        el.textContent = to === 'UZS'
+          ? `${out.toLocaleString('en-US', { maximumFractionDigits: 0 })} UZS`
+          : `${out.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${to}`;
+      }
+    }
+
+    function calcLoan() {
+      const p = Math.max(0, parseFloat(document.getElementById('loanPrincipal')?.value) || 0);
+      const annual = Math.max(0, parseFloat(document.getElementById('loanRate')?.value) || 0);
+      const n = Math.max(1, parseInt(document.getElementById('loanMonths')?.value, 10) || 1);
+      const r = annual / 100 / 12;
+      const m = r === 0 ? p / n : (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalPaid = m * n;
+      const totalInterest = Math.max(0, totalPaid - p);
+
+      const mEl = document.getElementById('loanMonthly');
+      const sEl = document.getElementById('loanSummary');
+      if (mEl) mEl.textContent = `${fmtCurrency(m)} / mo`;
+      if (sEl) sEl.textContent = `Total Interest: ${fmtCurrency(totalInterest)} · Total Repaid: ${fmtCurrency(totalPaid)}`;
+    }
+
+    function calcGoal() {
+      const target = Math.max(1, parseFloat(document.getElementById('goalTarget')?.value) || 1);
+      const current = Math.max(0, parseFloat(document.getElementById('goalCurrent')?.value) || 0);
+      const monthly = Math.max(1, parseFloat(document.getElementById('goalMonthly')?.value) || 1);
+      const pct = Math.min(100, (current / target) * 100);
+      const remaining = Math.max(0, target - current);
+      const months = remaining === 0 ? 0 : Math.ceil(remaining / monthly);
+
+      const pEl = document.getElementById('goalPercent');
+      const eEl = document.getElementById('goalEta');
+      const bEl = document.getElementById('goalBar');
+      if (pEl) pEl.textContent = `${pct.toFixed(1)}% funded`;
+      if (eEl) eEl.textContent = months === 0 ? 'Goal reached' : `Est. ${months} month${months === 1 ? '' : 's'}`;
+      if (bEl) bEl.style.width = `${pct}%`;
+    }
+
+    function addExpenseToBudget(e) {
+      e.preventDefault();
+      const cat = document.getElementById('expCategory').value;
+      const amt = parseFloat(document.getElementById('expAmount').value);
+      if (!amt || amt <= 0) return;
+
+      const b = state.budgets.find(x => x.category === cat);
+      if (b) b.spent += amt;
+      state.monthlyExpense += amt;
+      state.balance -= amt;
+      state.transactions.unshift({
+        id: 'TX-' + Math.floor(9050 + Math.random() * 900),
+        date: new Date().toISOString().slice(0, 10),
+        merchant: `${cat} Expense (Demo)`,
+        category: cat,
+        type: 'expense',
+        amount: -amt,
+        status: 'Settled (Demo)',
+        note: 'Logged via Financial Tools Budget Planner'
+      });
+      addAuditLog(state.user.name, `Logged simulated ${fmtCurrency(amt)} expense in ${cat}`);
+      saveState();
+      render();
+      showToast('Expense Logged', `Deducted ${fmtCurrency(amt)} from simulated balance.`);
+    }
+
+    // --- 5. PAYMENTS INTERFACE (SIMULATED ONLY, ZERO RAW CARD FIELDS) ---
+    function renderPaymentsView() {
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          ${viewHeader(
+            'Payments & Invoices (Simulated)',
+            'Simulated transfers, saved recipients, and invoice status tracking. No real money moves and no card numbers are collected.'
+          )}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Simulated Transfer Form -->
+            <form onsubmit="submitSimulatedPayment(event)" class="lg:col-span-6 vf-card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-base">Simulated Transfer</h2>
+                <span class="vf-demo-badge">Simulated Only</span>
+              </div>
+
+              <div>
+                <label style="color: var(--vf-muted);" class="text-xs block mb-1">Recipient</label>
+                <select id="payRecipient" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs">
+                  ${state.recipients.map(r => `<option value="${r.id}">${escapeHtml(r.name)} (${escapeHtml(r.currency)})</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-xs block mb-1">Amount (USD Equivalent)</label>
+                  <input id="payAmount" type="number" step="0.01" min="1" max="${state.balance}" required placeholder="1250.00" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-xs block mb-1">Invoice Reference (Optional)</label>
+                  <select id="payInvoice" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs">
+                    <option value="">None</option>
+                    ${state.invoices.filter(i => !i.status.startsWith('Paid')).map(i => `<option value="${i.id}">${escapeHtml(i.id)} — ${fmtCurrency(i.amount)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label style="color: var(--vf-muted);" class="text-xs block mb-1">Transfer Note</label>
+                <input id="payNote" type="text" placeholder="e.g., Monthly cloud allocation (Demo)" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs" />
+              </div>
+
+              <button type="submit" class="vf-btn-primary w-full py-3 rounded-xl text-xs font-bold">
+                Execute Simulated Transfer
+              </button>
+            </form>
+
+            <!-- Recipients & Invoices -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="vf-card rounded-2xl p-5 space-y-3">
+                <h2 class="font-display font-bold text-sm sm:text-base">Recipients (${state.recipients.length})</h2>
+                <div class="divide-y text-xs" style="border-color: var(--vf-border);">
+                  ${state.recipients.map(r => `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <p class="font-semibold">${escapeHtml(r.name)}</p>
+                        <p style="color: var(--vf-muted);" class="text-[11px]">${escapeHtml(r.handle)} · ${escapeHtml(r.bankRef)}</p>
+                      </div>
+                      <span class="vf-demo-badge">${escapeHtml(r.currency)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="vf-card rounded-2xl p-5 space-y-3">
+                <h2 class="font-display font-bold text-sm sm:text-base">Invoices (${state.invoices.length})</h2>
+                <div class="divide-y text-xs" style="border-color: var(--vf-border);">
+                  ${state.invoices.map(inv => `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <p class="font-semibold">${escapeHtml(inv.id)} · ${escapeHtml(inv.recipient)}</p>
+                        <p style="color: var(--vf-muted);" class="text-[11px]">Due ${escapeHtml(inv.dueDate)}</p>
+                      </div>
+                      <div class="text-right">
+                        <p class="font-bold">${fmtCurrency(inv.amount)}</p>
+                        <span class="text-[10px] font-semibold" style="color: ${inv.status.startsWith('Paid') ? '#34D399' : 'var(--vf-cyan)'};">${escapeHtml(inv.status)}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function submitSimulatedPayment(e) {
+      e.preventDefault();
+      const recId = document.getElementById('payRecipient').value;
+      const amount = parseFloat(document.getElementById('payAmount').value);
+      const invId = document.getElementById('payInvoice').value;
+      const note = document.getElementById('payNote').value.trim() || 'Simulated outbound payment';
+
+      if (!amount || amount <= 0 || amount > state.balance) {
+        showToast('Invalid Amount', 'Enter a valid simulated transfer amount within balance.');
+        return;
+      }
+
+      const recipient = state.recipients.find(r => r.id === recId) || state.recipients[0];
+      state.balance -= amount;
+      state.monthlyExpense += amount;
+
+      const txId = 'TX-' + Math.floor(9100 + Math.random() * 899);
+      state.transactions.unshift({
+        id: txId,
+        date: new Date().toISOString().slice(0, 10),
+        merchant: `Transfer to ${recipient.name}`,
+        category: 'Payments (Demo)',
+        type: 'expense',
+        amount: -amount,
+        status: 'Simulated Completed',
+        note: `${note}${invId ? ` · Ref ${invId}` : ''}`
+      });
+
+      if (invId) {
+        state.invoices = state.invoices.map(i => i.id === invId ? { ...i, status: 'Paid (Demo)' } : i);
+      }
+
+      addAuditLog(state.user.name, `Simulated transfer of ${fmtCurrency(amount)} to ${recipient.name} (${txId})`);
+      saveState();
+      render();
+      showToast('Simulated Transfer Recorded', `${fmtCurrency(amount)} sent to ${recipient.name} (Demo).`);
+    }
+
+    // --- 6. FINANCIAL PRODUCTS ---
+    function renderProductsView() {
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          ${viewHeader(
+            'Financial Products & Solutions',
+            'Interactive product catalog for demonstration purposes. No regulated banking or advisory services are offered here.'
+          )}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            ${state.products.map(p => `
+              <div class="vf-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--vf-cyan);">${escapeHtml(p.category)}</span>
+                    <span class="text-xs font-bold">${escapeHtml(p.price)}</span>
+                  </div>
+                  <h2 class="font-display font-bold text-lg">${escapeHtml(p.name)}</h2>
+                  <p style="color: var(--vf-muted);" class="text-xs leading-relaxed">${escapeHtml(p.summary)}</p>
+
+                  <ul class="space-y-1.5 text-xs pt-1">
+                    ${p.features.map(f => `<li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 shrink-0" style="color: var(--vf-cyan);"></i><span>${escapeHtml(f)}</span></li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="flex items-center gap-2 pt-3 border-t" style="border-color: var(--vf-border);">
+                  <button onclick="openProductDetails('${p.id}')" class="vf-btn-secondary flex-1 py-2 rounded-xl text-xs font-semibold">Details</button>
+                  <button onclick="requestProductDemo('${p.id}')" class="vf-btn-primary flex-1 py-2 rounded-xl text-xs font-semibold">Request Demo</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function openProductDetails(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      openDetailModal(p.name, `
+        <p style="color: var(--vf-muted);" class="leading-relaxed">${escapeHtml(p.summary)}</p>
+        <div><p class="font-bold mb-1">Key Features</p><ul class="list-disc pl-4 space-y-1">${p.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>
+        <div><p class="font-bold mb-1">Benefits</p><ul class="list-disc pl-4 space-y-1">${p.benefits.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul></div>
+        <p class="text-[11px]" style="color: var(--vf-cyan);">Pricing: ${escapeHtml(p.price)} · Interactive simulation catalog</p>
+      `);
+    }
+
+    function requestProductDemo(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      addAuditLog(state.user.name, `Requested demo for product: ${p.name}`);
+      saveState();
+      showToast('Demo Request Logged', `Recorded interest in ${p.name} (Simulated).`);
+    }
+
+    // --- 7. SECURITY CENTER ---
+    function renderSecurityView() {
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          ${viewHeader(
+            'Security Center',
+            'Manage simulated two-factor authentication, active demo sessions, and password updates.'
+          )}
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="vf-card rounded-2xl p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-display font-bold text-base">Two-Factor Authentication (2FA)</h2>
+                  <p style="color: var(--vf-muted);" class="text-xs mt-0.5">Require verification code prompt on sign-in (Simulated)</p>
+                </div>
+                <button onclick="toggleTwoFactor()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${state.security.twoFactorEnabled ? 'vf-btn-primary' : 'vf-btn-secondary'}">
+                  ${state.security.twoFactorEnabled ? 'Enabled' : 'Disabled'}
+                </button>
+              </div>
+
+              <form onsubmit="updateSimulatedPassword(event)" class="pt-4 border-t space-y-3" style="border-color: var(--vf-border);">
+                <p class="text-xs font-bold">Update Password (Simulated State)</p>
+                <input id="secNewPass" type="password" minlength="6" required placeholder="New demo password (min 6 chars)" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                <button type="submit" class="vf-btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Update Password</button>
+                <p style="color: var(--vf-muted);" class="text-[11px]">Status: ${escapeHtml(state.security.lastPasswordChange)}</p>
+              </form>
+            </div>
+
+            <div class="vf-card rounded-2xl p-6 space-y-4">
+              <h2 class="font-display font-bold text-base">Active Sessions (Demo)</h2>
+              <div class="divide-y text-xs" style="border-color: var(--vf-border);">
+                ${state.security.sessions.map(s => `
+                  <div class="py-3 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="font-semibold">${escapeHtml(s.device)}</p>
+                      <p style="color: var(--vf-muted);" class="text-[11px]">${escapeHtml(s.location)} · ${escapeHtml(s.status)}</p>
+                    </div>
+                    ${s.active ? `<button onclick="revokeSession('${s.id}')" class="vf-btn-secondary px-3 py-1 rounded-lg text-[11px]">Revoke</button>` : `<span style="color: var(--vf-muted);" class="text-[11px]">Revoked</span>`}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="vf-card rounded-2xl p-6 space-y-3">
+            <h2 class="font-display font-bold text-base">Recent Security & Login Activity (Demo)</h2>
+            <div class="divide-y text-xs" style="border-color: var(--vf-border);">
+              ${state.security.loginHistory.map(item => `
+                <div class="py-2.5 flex items-center justify-between">
+                  <span>${escapeHtml(item.event)}</span>
+                  <span style="color: var(--vf-muted);">${escapeHtml(item.time)} · <strong style="color: var(--vf-cyan);">${escapeHtml(item.status)}</strong></span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleTwoFactor() {
+      state.security.twoFactorEnabled = !state.security.twoFactorEnabled;
+      state.security.loginHistory.unshift({
+        id: 'l-' + Date.now(),
+        event: `2FA ${state.security.twoFactorEnabled ? 'Enabled' : 'Disabled'} (Demo)`,
+        time: 'Just now',
+        status: 'Updated'
+      });
+      addAuditLog(state.user.name, `Toggled 2FA to ${state.security.twoFactorEnabled ? 'ON' : 'OFF'}`);
+      saveState();
+      render();
+      showToast('2FA Updated', `Two-factor authentication is now ${state.security.twoFactorEnabled ? 'enabled' : 'disabled'}.`);
+    }
+
+    function updateSimulatedPassword(e) {
+      e.preventDefault();
+      document.getElementById('secNewPass').value = '';
+      state.security.lastPasswordChange = 'Updated just now (Simulated)';
+      state.security.loginHistory.unshift({
+        id: 'l-' + Date.now(),
+        event: 'Password Updated (Simulated)',
+        time: 'Just now',
+        status: 'Recorded'
+      });
+      addAuditLog(state.user.name, 'Updated simulated account password');
+      saveState();
+      render();
+      showToast('Password Updated', 'Simulated password state saved locally.');
+    }
+
+    function revokeSession(id) {
+      state.security.sessions = state.security.sessions.map(s => s.id === id ? { ...s, active: false, status: 'Revoked (Demo)' } : s);
+      addAuditLog(state.user.name, `Revoked session ${id}`);
+      saveState();
+      render();
+      showToast('Session Revoked', `Session ${id} marked inactive.`);
+    }
+
+    // --- 8. ACCOUNT MANAGEMENT ---
+    let accountSubTab = 'profile';
+
+    function renderAccountView() {
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          ${viewHeader(
+            'Account Management',
+            'Demo authentication and profile settings stored locally in your browser. Do not use real banking credentials.'
+          )}
+
+          <div class="flex flex-wrap gap-2">
+            ${[
+              { id: 'profile', label: 'Profile & Preferences' },
+              { id: 'login', label: 'Login / Register' },
+              { id: 'recovery', label: 'Password Recovery' }
+            ].map(t => `
+              <button onclick="accountSubTab='${t.id}'; render();" class="px-4 py-2 rounded-xl text-xs font-semibold ${accountSubTab===t.id?'vf-btn-primary':'vf-btn-secondary'}">${t.label}</button>
+            `).join('')}
+          </div>
+
+          ${accountSubTab === 'profile' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <form onsubmit="saveAccountProfile(event)" class="vf-card rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-display font-bold text-base">User Profile</h2>
+                  <span class="vf-demo-badge">${state.user.loggedIn ? 'Signed In (Demo)' : 'Guest Demo'}</span>
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-xs block mb-1">Full Name</label>
+                  <input id="accName" type="text" required value="${escapeHtml(state.user.name)}" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label style="color: var(--vf-muted);" class="text-xs block mb-1">Email Address</label>
+                  <input id="accEmail" type="email" required value="${escapeHtml(state.user.email)}" class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="vf-btn-primary px-4 py-2.5 rounded-xl text-xs font-semibold">Save Profile</button>
+                  ${state.user.loggedIn ? `<button type="button" onclick="logoutDemoUser()" class="vf-btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold">Logout</button>` : ''}
+                </div>
+              </form>
+
+              <div class="vf-card rounded-2xl p-6 space-y-4">
+                <h2 class="font-display font-bold text-base">Notification Preferences (Demo)</h2>
+                <label class="flex items-center justify-between text-xs py-2 border-b cursor-pointer" style="border-color: var(--vf-border);">
+                  <span>Simulated Transaction Alerts</span>
+                  <input type="checkbox" ${state.user.notifications.transactions ? 'checked' : ''} onchange="toggleNotifPref('transactions', this.checked)" />
+                </label>
+                <label class="flex items-center justify-between text-xs py-2 border-b cursor-pointer" style="border-color: var(--vf-border);">
+                  <span>Security & Session Notices</span>
+                  <input type="checkbox" ${state.user.notifications.security ? 'checked' : ''} onchange="toggleNotifPref('security', this.checked)" />
+                </label>
+                <label class="flex items-center justify-between text-xs py-2 cursor-pointer">
+                  <span>Monthly Statement Digest</span>
+                  <input type="checkbox" ${state.user.notifications.reports ? 'checked' : ''} onchange="toggleNotifPref('reports', this.checked)" />
+                </label>
+              </div>
+            </div>
+          ` : accountSubTab === 'login' ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form onsubmit="loginDemoUser(event)" class="vf-card rounded-2xl p-6 space-y-4">
+                <h2 class="font-display font-bold text-base">Demo Sign In</h2>
+                <input id="authEmail" type="email" required value="${escapeHtml(state.user.email)}" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs" />
+                <input type="password" required value="DemoPass123" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs" />
+                <button type="submit" class="vf-btn-primary w-full py-2.5 rounded-xl text-xs font-bold">Sign In (Demo)</button>
+              </form>
+
+              <form onsubmit="registerDemoUser(event)" class="vf-card rounded-2xl p-6 space-y-4">
+                <h2 class="font-display font-bold text-base">Create Demo Account</h2>
+                <input id="regFullName" type="text" required placeholder="Your Name" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs" />
+                <input id="regEmailAddr" type="email" required placeholder="you@example.com" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs" />
+                <button type="submit" class="vf-btn-secondary w-full py-2.5 rounded-xl text-xs font-bold">Register Demo Profile</button>
+              </form>
+            </div>
+          ` : `
+            <form onsubmit="recoverDemoPassword(event)" class="vf-card rounded-2xl p-6 max-w-lg space-y-4">
+              <h2 class="font-display font-bold text-base">Password Recovery (Simulated)</h2>
+              <p style="color: var(--vf-muted);" class="text-xs">Enter an email address to simulate a password recovery request in local state.</p>
+              <input id="recEmail" type="email" required value="${escapeHtml(state.user.email)}" class="vf-input w-full px-3 py-2.5 rounded-xl text-xs" />
+              <button type="submit" class="vf-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold">Send Recovery Link (Demo)</button>
+            </form>
+          `}
+        </section>
+      `;
+    }
+
+    function saveAccountProfile(e) {
+      e.preventDefault();
+      state.user.name = document.getElementById('accName').value.trim() || state.user.name;
+      state.user.email = document.getElementById('accEmail').value.trim() || state.user.email;
+      addAuditLog(state.user.name, 'Updated demo account profile');
+      saveState();
+      updateUserBadge();
+      showToast('Profile Saved', `Updated profile for ${state.user.name}.`);
+    }
+
+    function toggleNotifPref(key, val) {
+      state.user.notifications[key] = val;
+      saveState();
+      showToast('Preference Saved', `${key} alerts ${val ? 'enabled' : 'disabled'}.`);
+    }
+
+    function loginDemoUser(e) {
+      e.preventDefault();
+      state.user.email = document.getElementById('authEmail').value.trim() || state.user.email;
+      state.user.loggedIn = true;
+      addAuditLog(state.user.name, 'Signed into demo account');
+      saveState();
+      updateUserBadge();
+      accountSubTab = 'profile';
+      render();
+      showToast('Signed In (Demo)', `Active session for ${state.user.name}`);
+    }
+
+    function registerDemoUser(e) {
+      e.preventDefault();
+      state.user.name = document.getElementById('regFullName').value.trim() || state.user.name;
+      state.user.email = document.getElementById('regEmailAddr').value.trim() || state.user.email;
+      state.user.loggedIn = true;
+      addAuditLog(state.user.name, 'Registered new demo profile');
+      saveState();
+      updateUserBadge();
+      accountSubTab = 'profile';
+      render();
+      showToast('Demo Profile Registered', `Welcome, ${state.user.name}`);
+    }
+
+    function logoutDemoUser() {
+      state.user.loggedIn = false;
+      addAuditLog(state.user.name, 'Logged out of demo session');
+      saveState();
+      updateUserBadge();
+      render();
+      showToast('Logged Out', 'Demo session ended.');
+    }
+
+    function recoverDemoPassword(e) {
+      e.preventDefault();
+      const addr = document.getElementById('recEmail').value.trim();
+      addAuditLog(addr, 'Requested simulated password recovery');
+      saveState();
+      showToast('Recovery Simulated', `Simulated reset instructions queued for ${addr}.`);
+    }
+
+    // --- 9. SUPPORT CENTER ---
+    let faqFilter = '';
+
+    function renderSupportView() {
+      const faqs = [
+        { q: 'Are balances and transactions in VORTEX FINANCE real?', a: 'No. Every balance, chart series, exchange rate, and transfer in this application is simulated locally in browser state for demonstration.' },
+        { q: 'Does the Payments tab process real cards or bank transfers?', a: 'No. Payments are purely simulated in local state and no raw card numbers are collected or stored.' },
+        { q: 'How do I access the Admin Console?', a: 'Switch your role to Authorized Admin on the Admin view to inspect users, transactions, products, tickets, and audit logs.' }
+      ].filter(item => !faqFilter || item.q.toLowerCase().includes(faqFilter.toLowerCase()) || item.a.toLowerCase().includes(faqFilter.toLowerCase()));
+
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          ${viewHeader(
+            'Support Center & Help Desk',
+            'Searchable FAQ, contact form, and simulated support ticket tracking.'
+          )}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- FAQ & Search -->
+            <div class="lg:col-span-6 vf-card rounded-2xl p-6 space-y-4">
+              <h2 class="font-display font-bold text-base">Help Center & FAQ</h2>
+              <input oninput="faqFilter=this.value; render();" value="${escapeHtml(faqFilter)}" type="text" placeholder="Search help topics..." class="vf-input w-full px-3 py-2 rounded-xl text-xs" />
+              <div class="space-y-3">
+                ${faqs.map(f => `
+                  <div class="p-4 rounded-xl space-y-1" style="background-color: var(--vf-navy); border: 1px solid var(--vf-border);">
+                    <p class="text-xs font-bold">${escapeHtml(f.q)}</p>
+                    <p style="color: var(--vf-muted);" class="text-xs leading-relaxed">${escapeHtml(f.a)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Ticket Form & History -->
+            <div class="lg:col-span-6 space-y-6">
+              <form onsubmit="submitSupportTicket(event)" class="vf-card rounded-2xl p-6 space-y-4">
+                <h2 class="font-display font-bold text-base">Submit Support Ticket / Inquiry</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input id="tktSubject" type="text" required placeholder="Topic / Subject" class="vf-input px-3 py-2 rounded-xl text-xs" />
+                  <select id="tktCategory" class="vf-input px-3 py-2 rounded-xl text-xs">
+                    <option>General Inquiry</option>
+                    <option>Dashboard & Analytics</option>
+                    <option>Simulated Payments</option>
+                    <option>Account & Security</option>
+                  </select>
+                </div>
+                <textarea id="tktMessage" rows="3" required placeholder="Describe your question or feedback..." class="vf-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
+                <button type="submit" class="vf-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold">Submit Ticket</button>
+              </form>
+
+              <div class="vf-card rounded-2xl p-5 space-y-3">
+                <h3 class="font-display font-bold text-sm">Ticket History (${state.tickets.length})</h3>
+                <div class="divide-y text-xs" style="border-color: var(--vf-border);">
+                  ${state.tickets.map(t => `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <p class="font-semibold">${escapeHtml(t.id)} · ${escapeHtml(t.subject)}</p>
+                        <p style="color: var(--vf-muted);" class="text-[11px]">${escapeHtml(t.category)} · ${escapeHtml(t.created)}</p>
+                      </div>
+                      <span class="vf-demo-badge">${escapeHtml(t.status)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function submitSupportTicket(e) {
+      e.preventDefault();
+      const subject = document.getElementById('tktSubject').value.trim();
+      const category = document.getElementById('tktCategory').value;
+      const ticket = {
+        id: 'TKT-' + Math.floor(310 + Math.random() * 680),
+        subject,
+        category,
+        priority: 'Normal',
+        status: 'Open (Demo)',
+        created: new Date().toISOString().slice(0, 10)
+      };
+      state.tickets.unshift(ticket);
+      addAuditLog(state.user.name, `Created support ticket ${ticket.id}: ${subject}`);
+      saveState();
+      render();
+      showToast('Ticket Submitted', `Reference ${ticket.id} added to ticket history.`);
+    }
+
+    // --- 10. ADMIN DASHBOARD (ROLE-BASED AUTHORIZATION) ---
+    let adminTab = 'analytics';
+
+    function renderAdminView() {
+      const isAdmin = state.role === 'admin';
+
+      return `
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            ${viewHeader(
+              'Admin Dashboard',
+              'Role-based demonstration console. Toggle between Standard User and Authorized Admin role.'
+            )}
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <span class="text-xs font-semibold" style="color: var(--vf-muted);">Current Role:</span>
+              <button onclick="setUserRole('standard')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${!isAdmin?'vf-btn-primary':'vf-btn-secondary'}">Standard User</button>
+              <button onclick="setUserRole('admin')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${isAdmin?'vf-btn-primary':'vf-btn-secondary'}">Authorized Admin</button>
+            </div>
+          </div>
+
+          ${!isAdmin ? `
+            <div class="vf-card rounded-2xl p-8 text-center max-w-xl mx-auto space-y-4">
+              <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center" style="background-color: rgba(128, 91, 255, 0.18); color: var(--vf-purple);">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+              </div>
+              <h2 class="font-display font-bold text-xl">Authorized Admin Role Required</h2>
+              <p style="color: var(--vf-muted);" class="text-xs sm:text-sm leading-relaxed">
+                You are currently viewing as a <strong>Standard User</strong>. Select <strong>Authorized Admin</strong> above to manage demo users, monitor transactions, adjust product pricing, update support tickets, and review audit logs.
+              </p>
+              <button onclick="setUserRole('admin')" class="vf-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold">
+                Switch to Authorized Admin (Demo)
+              </button>
+            </div>
+          ` : `
+            <div class="flex flex-wrap gap-2">
+              ${[
+                { id: 'analytics', label: 'Platform Analytics' },
+                { id: 'users', label: `Users (${state.adminUsers.length})` },
+                { id: 'transactions', label: `Transactions (${state.transactions.length})` },
+                { id: 'products', label: `Products (${state.products.length})` },
+                { id: 'tickets', label: `Tickets (${state.tickets.length})` },
+                { id: 'audit', label: `Audit Logs (${state.auditLogs.length})` }
+              ].map(t => `
+                <button onclick="adminTab='${t.id}'; render();" class="px-3.5 py-2 rounded-xl text-xs font-semibold ${adminTab===t.id?'vf-btn-primary':'vf-btn-secondary'}">${t.label}</button>
+              `).join('')}
+            </div>
+
+            ${renderAdminTabContent()}
+          `}
+        </section>
+      `;
+    }
+
+    function setUserRole(role) {
+      state.role = role;
+      addAuditLog(state.user.name, `Switched active role to ${role.toUpperCase()}`);
+      saveState();
+      render();
+      showToast('Role Updated', `Active role: ${role === 'admin' ? 'Authorized Admin' : 'Standard User'}`);
+    }
+
+    function renderAdminTabContent() {
+      if (adminTab === 'analytics') {
+        return `
+          <div class="vf-card rounded-2xl p-6 space-y-4">
+            <h2 class="font-display font-bold text-base">Platform Volume Overview (Simulated)</h2>
+            <div class="relative h-64">
+              <canvas id="adminVolumeChart"></canvas>
+            </div>
+          </div>
+        `;
+      }
+      if (adminTab === 'users') {
+        return `
+          <div class="vf-card rounded-2xl p-5 divide-y text-xs" style="border-color: var(--vf-border);">
+            ${state.adminUsers.map(u => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div><p class="font-bold">${escapeHtml(u.name)}</p><p style="color: var(--vf-muted);">${escapeHtml(u.email)}</p></div>
+                <div class="text-right"><span class="vf-demo-badge">${escapeHtml(u.role)}</span><p style="color: var(--vf-muted);" class="text-[11px] mt-1">${escapeHtml(u.status)}</p></div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      if (adminTab === 'transactions') {
+        return `
+          <div class="vf-card rounded-2xl p-5 divide-y text-xs" style="border-color: var(--vf-border);">
+            ${state.transactions.map(t => `
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div><span class="font-mono font-bold">${escapeHtml(t.id)}</span> · ${escapeHtml(t.merchant)} <span style="color: var(--vf-muted);">(${escapeHtml(t.date)})</span></div>
+                <span class="font-bold">${t.amount >= 0 ? '+' : ''}${fmtCurrency(t.amount)}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      if (adminTab === 'products') {
+        return `
+          <div class="vf-card rounded-2xl p-5 divide-y text-xs" style="border-color: var(--vf-border);">
+            ${state.products.map(p => `
+              <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+                <div><p class="font-bold">${escapeHtml(p.name)}</p><p style="color: var(--vf-muted);">${escapeHtml(p.category)} · ${escapeHtml(p.price)}</p></div>
+                <button onclick="cycleProductPrice('${p.id}')" class="vf-btn-secondary px-3 py-1.5 rounded-lg text-[11px] font-semibold">Cycle Demo Price</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      if (adminTab === 'tickets') {
+        return `
+          <div class="vf-card rounded-2xl p-5 divide-y text-xs" style="border-color: var(--vf-border);">
+            ${state.tickets.map(t => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div><p class="font-bold">${escapeHtml(t.id)} · ${escapeHtml(t.subject)}</p><p style="color: var(--vf-muted);">Status: ${escapeHtml(t.status)}</p></div>
+                <button onclick="resolveTicketAdmin('${t.id}')" class="vf-btn-primary px-3 py-1.5 rounded-lg text-[11px] font-semibold">Mark Resolved</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      return `
+        <div class="vf-card rounded-2xl p-5 divide-y text-xs" style="border-color: var(--vf-border);">
+          ${state.auditLogs.map(a => `
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <div><span class="font-bold">${escapeHtml(a.actor)}</span> — ${escapeHtml(a.action)}</div>
+              <span style="color: var(--vf-muted);" class="text-[11px] whitespace-nowrap">${escapeHtml(a.time)}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function cycleProductPrice(id) {
+      const presets = ['$0 / mo (Demo)', '$24 / mo (Demo)', '$49 / mo (Demo)', '$79 / mo (Demo)'];
+      state.products = state.products.map(p => {
+        if (p.id !== id) return p;
+        const idx = presets.indexOf(p.price);
+        return { ...p, price: presets[(idx + 1) % presets.length] };
+      });
+      addAuditLog(state.user.name, `Updated demo pricing for product ${id}`);
+      saveState();
+      render();
+      showToast('Product Updated', 'Demo pricing label updated.');
+    }
+
+    function resolveTicketAdmin(id) {
+      state.tickets = state.tickets.map(t => t.id === id ? { ...t, status: 'Resolved (Demo)' } : t);
+      addAuditLog(state.user.name, `Resolved ticket ${id}`);
+      saveState();
+      render();
+      showToast('Ticket Resolved', `${id} marked as Resolved (Demo).`);
+    }
+
+    function mountAdminChart() {
+      const ctx = document.getElementById('adminVolumeChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const textColor = state.theme === 'dark' ? '#94A3B8' : '#475569';
+      activeCharts.push(new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: state.monthlySeries.map(m => m.month),
+          datasets: [{
+            label: 'Simulated Monthly Inflow ($)',
+            data: state.monthlySeries.map(m => m.income),
+            backgroundColor: '#3478F6',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textColor } } },
+          scales: {
+            x: { ticks: { color: textColor } },
+            y: { ticks: { color: textColor } }
+          }
+        }
+      }));
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. NUMBER COUNTERS, GSAP MOTION & INIT
+    // ---------------------------------------------------------------------
+    function animateCounters() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.counter-num').forEach(el => {
+        const target = parseFloat(el.getAttribute('data-target')) || 0;
+        const prefix = el.getAttribute('data-prefix') || '';
+        if (reduced) {
+          el.textContent = `${prefix}${target.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          return;
+        }
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.1,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = `${prefix}${obj.val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          }
+        });
+      });
+    }
+
+    function runMotion() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || typeof gsap === 'undefined') return;
+
+      gsap.from('.gs-hero', {
+        y: 16,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
+      });
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.gs-reveal').forEach(el => {
+          gsap.from(el, {
+            y: 18,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true
+            }
+          });
+        });
+      }
+    }
+
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+    applyTheme();
+    updateUserBadge();
+    updateNavHighlight();
+    render();
+    runMotion();
+  </script>
+</body>
+</html>
